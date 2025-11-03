@@ -1,0 +1,51 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: red; /* Fondo inicial rojo */
+    transition: background-color 1s ease; /* Transición del fondo */
+}
+
+.main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 80%;
+    position: relative;
+}
+
+.left-container, .right-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#leftImage {
+    width: 50px; /* Reduce el tamaño de la imagen izquierda */
+    height: auto; /* Mantiene la proporción de la imagen */
+    position: relative; /* Necesario para la animación */
+    transition: transform 2s ease, left 2s ease; /* Transición para el movimiento de la imagen */
+}
+
+#rightImage {
+    width: 190px; /* Tamaño de la imagen derecha */
+    height: auto; /* Mantiene la proporción de la imagen */
+}
+
+.hidden {
+    display: none;
+}
+
+.centered {
+    position: absolute;
+    left: 5000%;
+    transform: translateX(-5000%);
+}
+.spin-animation {
+    transform: rotateY(180deg);
+}

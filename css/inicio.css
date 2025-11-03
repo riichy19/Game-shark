@@ -1,0 +1,24 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+.colored-div {
+    width: 100%;
+    height: 100%;
+    background-color: #880016;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.colored-div img {
+    max-width: 100%;
+    height: auto;
+    transition: transform 1s; /* Duración de la animación */
+}
+.spin-animation {
+    transform: rotateY(180deg);
+}
+.texto{
+    font-size: 90px;
+}

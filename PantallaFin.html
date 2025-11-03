@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/Pantallafin.css">
+    <title>Tabla de Partidas</title>
+</head>
+<body>
+    <center><div id="contador-regresivo" style="color: yellow;"></div> <!-- Div para mostrar el contador regresivo --></center>
+    <table id="tabla">
+        <tr>
+            <th><h1>Nombre</h1></th>
+            <th><h1>Partida</h1></th>
+            <th><h1>Puntaje</h1></th>
+            <th><h1>Nivel</h1></th>
+        </tr>
+    </table>    
+    <div class="footer">
+        <h1>FIN</h1>
+    </div>
+
+    <script>
+        // Función para determinar el nivel basado en el puntaje
+        function determinarNivel(puntaje) {
+            if (puntaje <= 100) {
+                return 1;
+            } else if (puntaje <= 180) {
+                return 2;
+            } else if (puntaje <= 280) {
+                return 3;
+            } else if (puntaje <= 800) {
+                return 4;
+            } else {
+                return 4;
+            }
+        }
+
+        // Función para determinar el tipo de partida basado en el puntaje
+        function determinarPartida(puntaje) {
+            if (puntaje <= 100) {
+                return 'Comer peces';
+            } else if (puntaje <= 180) {
+                return 'Matar sharks';
+            } else if (puntaje <= 280) {
+                return 'SUBMARINO';
+            }else if (puntaje <= 500) {
+                return 'Esquivar medusas';
+            }else {
+                return 'Esquivar medusas';
+            }
+        }
+
+        // Función para mostrar las puntuaciones en la tabla
+        function mostrarPuntuaciones(puntuaciones) {
+            const tabla = document.getElementById('tabla');
+            const encabezado = tabla.rows[0];
+            tabla.innerHTML = '';
+            tabla.appendChild(encabezado);
+            puntuaciones.forEach(puntuacion => {
+                const row = tabla.insertRow();
+                const nombreCell = row.insertCell(0);
+                const partidaCell = row.insertCell(1);
+                const puntajeCell = row.insertCell(2);
+                const nivelCell = row.insertCell(3);
+                nombreCell.textContent = puntuacion.Nombre;
+                partidaCell.textContent = determinarPartida(puntuacion.puntaje);
+                puntajeCell.textContent = puntuacion.puntaje;
+                nivelCell.textContent = determinarNivel(puntuacion.puntaje);
+            });
+        }
+
+        // Función para enviar la puntuación al servidor
+        function enviarPuntuacion(nombre, puntaje) {
+            fetch('http://192.168.239.120:3000/guardar-puntuacion', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ nombre: nombre, puntaje: puntaje })
+            })
+            .then(response => response.text())
+            .then(data => console.log(data))
+            .catch(error => console.error('Error:', error));
+        }
+
+        // Obtener el nombre y puntaje de la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const nombre = urlParams.get('nombre');
+        const puntaje = parseInt(urlParams.get('puntaje'));
+
+        // Si se obtiene un nombre y un puntaje, enviar la puntuación al servidor
+        if (nombre && puntaje) {
+            enviarPuntuacion(nombre, puntaje);
+        }
+
+        // Conectar al WebSocket
+        const socket = new WebSocket('ws://192.168.1.9:3000');
+
+        // Escuchar los mensajes del servidor y mostrar las puntuaciones
+        socket.addEventListener('message', (event) => {
+            const puntuaciones = JSON.parse(event.data);
+            mostrarPuntuaciones(puntuaciones);
+        });
+
+        // Obtener y mostrar las puntuaciones iniciales desde el servidor
+        fetch('http://192.168.1.9:3000/guardar-puntuacion')
+            .then(response => response.json())
+            .then(data => mostrarPuntuaciones(data))
+            .catch(error => console.error('Error al obtener puntuaciones:', error));
+
+        // Conteo regresivo de 10 segundos
+        // Función para activar la animación del contador regresivo en dispositivos móviles
+        function activarAnimacionContador() {
+            const contadorRegresivo = document.getElementById('contador-regresivo');
+            contadorRegresivo.style.animation = 'countdownAnimation 1s infinite alternate'; // Aplica la animación al contador
+        }
+
+        // Conteo regresivo de 10 segundos
+        let segundosRestantes = 10;
+        const contadorRegresivo = document.getElementById('contador-regresivo');
+        let intervaloContador;
+
+        function actualizarContador() {
+            contadorRegresivo.textContent = `Regresando a la pantalla de carga en ${segundosRestantes} segundos`;
+            segundosRestantes--;
+
+            if (segundosRestantes < 0) {
+                clearInterval(intervaloContador);
+                window.location.href = 'inicio.html'; // Redirigir al otro archivo HTML
+            }
+        }
+
+        intervaloContador = setInterval(actualizarContador, 1000); // Actualizar el contador cada segundo
+        actualizarContador(); // Mostrar el contador inicialmente
+
+        // Activar la animación del contador después de que la página se cargue completamente
+        window.onload = activarAnimacionContador;       
+    </script>
+</body>
+</html>

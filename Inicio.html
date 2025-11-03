@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIN</title>
+    <link rel="stylesheet" href="css/inicio.css">
+</head>
+<body>
+    <center><div class="texto">LINTERNA</div></center>
+    <div class="colored-div">
+        <img id="logo" src="img/lint.png" alt="">
+    </div>
+    <script>
+        window.onload = function() {
+            setTimeout(function() {
+                // Añadir clase para animación de giro
+                document.getElementById('logo').classList.add('spin-animation');
+                
+                // Redirigir a pantallaCarga.html después de la animación
+                setTimeout(function() {
+                    window.location.href = 'pantallaCarga.html';
+                }, 1000); // Duración de la animación en milisegundos
+            }, 3000); // 3000 milisegundos = 3 segundos
+        };
+    </script>
+</body>
+</html>

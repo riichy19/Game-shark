@@ -1,0 +1,91 @@
+body {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    height: 100vh;
+    background-color: #000000;
+    overflow: hidden; /* Evita que la pantalla se mueva */
+}
+
+#gameArea {
+    position: relative;
+    height: 650px;
+    width: 1150px;
+    border: 1px solid black;
+    background-image: url('../img/Fondo3.png');
+    background-size: cover;
+}
+
+#submarine, #fish, #yellowCircle {
+    position: absolute;
+}
+
+#submarine {
+    top: 0;
+    width: 100px;
+    height: 50px;
+}
+
+#fish {
+    bottom: 0;
+    width: 150px; /* Tamaño del pez aumentado al triple */
+    height: 150px; /* Tamaño del pez aumentado al triple */
+}
+
+#yellowCircle {
+    width: 20px;
+    height: 20px;
+    background-color: yellow;
+    border-radius: 50%;
+}
+
+#scoreBoard {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100px;
+    height: 75px;
+    background-color: gray;
+    color: white;
+    text-align: center;
+    line-height: 75px;
+    font-size: 20px;
+    border-radius: 10px;
+}
+
+#buttons {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 3px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column; /* Alinea los botones en columna */
+}
+
+#startButton, #stopButton {
+    display: block;
+    width: 100px; /* Ancho del botón aumentado */
+    height: 100px; /* Altura del botón aumentada */
+    border-radius: 50%;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    display: flex; /* Para centrar el texto verticalmente */
+    justify-content: center; /* Para centrar el texto horizontalmente */
+    align-items: center; /* Para centrar el texto verticalmente */
+}
+
+#startButton {
+    background-color: green;
+    order: 2; /* El botón verde va después */
+}
+
+#stopButton {
+    background-color: red;
+    order: 1; /* El botón rojo va primero */
+}
+

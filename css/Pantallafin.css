@@ -1,0 +1,59 @@
+body {
+    background-color: black;
+    margin: 0;
+    padding: 0;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 20px auto;
+}
+
+th, td {
+    border: 1px solid #000;
+    padding: 10px;
+    text-align: center;
+    color: yellow;
+}
+
+.footer {
+    margin-top: 50px;
+    text-align: center;
+    padding: 20px 0;
+}
+
+h1 {
+    color: yellow;
+}
+@keyframes countdownAnimation {
+    0% { color: red; }
+    50% { color: yellow; }
+    100% { color: orange; }
+}
+
+#contador-regresivo {
+    animation: countdownAnimation 1s infinite alternate; /* Aplica la animación al contador */
+}
+
+/* Media Queries para dispositivos móviles */
+@media only screen and (max-width: 600px) {
+    th, td {
+        padding: 5px;
+        font-size: 12px;
+    }
+
+    .footer {
+        margin-top: 20px;
+        padding: 10px 0;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    table {
+        width: 100%;
+        font-size: 14px;
+    }
+}

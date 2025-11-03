@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego</title>
+    <link rel="stylesheet" href="css/mainAnimacion.css">
+    <style>
+        /* Estilos para el modal */
+        #loginForm {
+            display: none; /* Oculto por defecto */
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            overflow: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #loginContent {
+            background-color: #fefefe00;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 400px;
+            text-align: center;
+        }
+        #loginContent label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        #loginContent input {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <div class="left-container" id="leftContainer">
+            <img id="leftImage" src="img/pez2x.png" alt="Imagen Izquierda" style="position: absolute; top: 10%; left: 10%; transform: translate(-60%, -60%);">
+        </div>
+        <div class="right-container" id="rightContainer">
+            <img id="rightImage" src="img/pex22.png" alt="Imagen Derecha" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+        </div>
+    </div>
+
+    <!-- Modal para el login -->
+    <div id="loginForm">
+        <div id="loginContent">
+            <label for="username">Ingresa tu nombre:</label>
+            <input type="text" id="username" name="username">
+            <button id="loginButton">Ingresar</button>
+            <button id="newButton">Nuevo</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animación inicial
+            
+            setTimeout(() => {
+                document.body.style.backgroundColor = 'blue'; // Cambiar el fondo a azul después de 1 segundo
+
+                const leftImage = document.getElementById('leftImage');
+                const rightImage = document.getElementById('rightImage');
+                const rightContainer = document.getElementById('rightContainer');
+                
+                const rightImageRect = rightContainer.getBoundingClientRect();
+                const leftImageRect = leftImage.getBoundingClientRect();
+                
+                // Calcula la distancia de movimiento dinámicamente
+                const movementDistance = rightImageRect.left - leftImageRect.right; 
+                
+                // Mover la imagen de la izquierda hacia la derecha
+                leftImage.style.transform = `translateX(${movementDistance}px)`;
+
+                // Cambiar la imagen derecha después de 2 segundos
+                setTimeout(() => {
+                    rightImage.classList.add('invert-image');
+                    
+                    // Mostrar el formulario de login después de 2 segundos
+                    setTimeout(() => {
+                        document.getElementById('loginForm').style.display = 'flex';
+                    }, 2000); // 2 segundos = 2000 milisegundos
+                }, 2000); // 2 segundos = 2000 milisegundos
+            }, 1000); // 1 segundo = 1000 milisegundos
+
+            const loginButton = document.getElementById('loginButton');
+            const newButton = document.getElementById('newButton');
+
+            loginButton.addEventListener('click', () => {
+                const username = document.getElementById('username').value;
+                if (username) {
+                    fetch('http://192.168.1.9:3000/validar-usuario', { // Reemplaza con la dirección IP de tu máquina
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ nombre: username })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.nivel) {
+                            // Redirigir al nivel correspondiente
+                            window.location.href = `nivel${data.nivel}.html`;
+                        } else {
+                            alert('Usuario registrado y redirigiendo al nivel 1');
+                            window.location.href = 'nivel1.html';
+                        }
+                    })
+                    .catch(error => console.error('Error:', error));
+                } else {
+                    alert('Por favor, ingresa tu nombre.');
+                }
+            });
+
+            // Redirigir al usuario a nivel1.html al hacer clic en "Nuevo"
+            newButton.addEventListener('click', () => {
+                window.location.href = 'nivel1.html';
+            });
+        });
+    </script>
+</body>
+</html>

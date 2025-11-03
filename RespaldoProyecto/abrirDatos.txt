@@ -1,0 +1,4 @@
+mysqldump -u root -p guillen5 > \\ARTURO\RespaldoBD\BaseYeye\RESPALDO\nombre_respaldo.sql
+12345
+
+
